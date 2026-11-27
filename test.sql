@@ -162,11 +162,11 @@ VALUES
 
 23.INSERT INTO orders (id, user_id, order_date)
 VALUES
-(7, 1, '2025-06-10');
+(10, 1, '2025-06-10');
 
 24.INSERT INTO order_items (id, order_id, product_id, quantity)
 VALUES
-(10, 7, 1, 1);
+(10, 10, 1, 1);
 
 25.UPDATE users SET age = 24 WHERE id = 4;
 
@@ -177,11 +177,7 @@ SET price = price * 1.10;
 SET order_date = '2024-05-01'
 WHERE order_date < '2024-05-01';
 
-28.UPDATE orders
-SET user_id = NULL
-WHERE user_id = 5;
-
-DELETE FROM users
+28.DELETE FROM users
 WHERE id = 5;
 
 29.DELETE FROM order_items
