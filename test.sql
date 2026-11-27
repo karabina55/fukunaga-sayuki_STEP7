@@ -4,10 +4,9 @@
 
 3.SELECT * FROM users WHERE age < 30 AND gender = 'female';
 
-4.SELECT * FROM products;
+4.SELECT product_name, price FROM products;
 
 5.SELECT 
-users.id AS ID,
 users.name AS 'ユーザー名',
 orders.order_date AS '注文日'
 FROM users
@@ -36,7 +35,7 @@ GROUP BY users.id, users.name;
 8.SELECT 
 users.id,
 users.name,
-SUM(products.price * order_items.quantity) AS '総購入金額'
+SUM(products.price * order_items.quantity) AS total_purchase_amount
 FROM users 
 LEFT JOIN orders ON users.id = orders.user_id
 LEFT JOIN order_items ON order_items.order_id = orders.id
@@ -46,13 +45,13 @@ GROUP BY users.id, users.name;
 9.SELECT 
 users.id,
 users.name,
-SUM(products.price * order_items.quantity) AS '総購入金額'
+SUM(products.price * order_items.quantity) AS total_purchase_amount
 FROM users 
 LEFT JOIN orders ON users.id = orders.user_id
 LEFT JOIN order_items ON order_items.order_id = orders.id
 LEFT JOIN products ON products.id = order_items.product_id
 GROUP BY users.id, users.name
-ORDER BY '総購入金額' DESC
+ORDER BY total_purchase_amount DESC
 LIMIT 1;
 
 10.SELECT
@@ -91,7 +90,7 @@ orders.order_date AS '注文日',
 users.name AS 'ユーザー名',
 products.product_name AS '商品名',
 order_items.quantity AS '数量',
-SUM(products.price * order_items.quantity) AS '合計金額'
+SUM(products.price * order_items.quantity) AS total_purchase_amount
 FROM users 
 LEFT JOIN orders ON users.id = orders.user_id
 LEFT JOIN order_items ON order_items.order_id = orders.id
@@ -100,35 +99,20 @@ GROUP BY orders.order_date, users.name, products.product_name, order_items.quant
 
 15.SELECT
 products.product_name,
-SUM(order_items.quantity) AS '最大数'
+SUM(order_items.quantity) AS max_quantity
 FROM products
 LEFT JOIN order_items
 ON products.id = order_items.product_id
 GROUP BY  products.product_name
-ORDER BY '最大数' DESC
+ORDER BY max_quantity DESC
 LIMIT 1;
 
-16.WITH totals AS (
-    SELECT
-        products.id,
-        products.product_name,
-        SUM(order_items.quantity) AS total_quantity
-    FROM products
-    JOIN order_items
-        ON products.id = order_items.product_id
-    GROUP BY products.id, products.product_name
-),
-ranked AS (
-    SELECT
-        id,
-        product_name,
-        total_quantity,
-        RANK() OVER (ORDER BY total_quantity DESC) AS ranking
-    FROM totals
-)
-SELECT product_name, total_quantity
-FROM ranked
-WHERE ranking = 1;
+16.SELECT
+    DATE_FORMAT(order_date, '%Y-%m') AS order_month,
+    COUNT(*) AS order_count
+FROM orders
+GROUP BY DATE_FORMAT(order_date, '%Y-%m')
+ORDER BY order_month;
 
 17.SELECT products.*
 FROM products
@@ -182,7 +166,7 @@ VALUES
 
 24.INSERT INTO order_items (id, order_id, product_id, quantity)
 VALUES
-(10, 6, 1, 1);
+(10, 7, 1, 1);
 
 25.UPDATE users SET age = 24 WHERE id = 4;
 
@@ -209,4 +193,3 @@ WHERE NOT EXISTS (
     FROM order_items
     WHERE order_items.product_id = products.id
 );
-
